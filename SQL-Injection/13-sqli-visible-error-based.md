@@ -60,15 +60,15 @@ Navigate to /login (My account), submit administrator along with the extracted p
 
 ## Proof of Concept (Screenshots)
 screenshots/lab13-01-verbose-error.png – Injecting ' into TrackingId triggers an HTTP 500 response exposing the raw SQL query.
-![Verbose SQL Error Response](screenshots/lab13-01-verbose-error.png)
+![Verbose SQL Error Response](screenshots/sqli-13-verbose-error.png)
 screenshots/lab13-02-comment-bypass.png – Appending -- restores HTTP 200 OK.
-![Comment Syntax Verification](screenshots/lab13-02-comment-bypass.png)
+![Comment Syntax Verification](screenshots/sqli-13-comment-bypass.png)
 screenshots/lab13-03-username-leak.png – Removing the cookie prefix and injecting CAST((SELECT username FROM users LIMIT 1) AS int) leaks "administrator".
-![Administrator Username Leaked via CAST Error](screenshots/lab13-03-username-leak.png)
+![Administrator Username Leaked via CAST Error](screenshots/sqli-13-username-leak.png)
 screenshots/lab13-04-password-leak.png – Querying password leaks the administrator's password via integer syntax error.
-![Administrator Password Leaked via CAST Error](screenshots/lab13-04-password-leak.png)
+![Administrator Password Leaked via CAST Error](screenshots/sqli-13-password-leak.png)
 screenshots/lab13-05-solved.png – Successful login as administrator solving the lab.
-![Lab 13 Solved](screenshots/lab13-05-solved.png)
+![Lab 13 Solved](screenshots/sqli-13-solved.png)
 
 ## Impact
 An unauthenticated remote attacker can extract arbitrary records from any accessible table in the PostgreSQL database—including administrative credentials, session tokens, and user PII—leading to complete administrative account takeover and full compromise of application data.
